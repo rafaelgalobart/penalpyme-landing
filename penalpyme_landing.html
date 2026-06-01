@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PenalPyme — Compliance Penal para Pymes</title>
+<meta name="description" content="Implanta tu Programa de Cumplimiento Penal en menos de 30 minutos. Con validez jurídica real y sello TSA/eIDAS. Desde 50€/año.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1B3A6B;
+  --navy-dark: #0F2347;
+  --navy-mid: #2A4E8C;
+  --gold: #C49A2A;
+  --gold-light: #E8B84B;
+  --gold-pale: #FFF8E7;
+  --white: #FFFFFF;
+  --gray-50: #F8F9FA;
+  --gray-100: #F1F3F5;
+  --gray-200: #E9ECEF;
+  --gray-400: #868E96;
+  --gray-600: #495057;
+  --gray-800: #212529;
+  --green: #2D7A3A;
+  --green-light: #E8F5EA;
+  --red-light: #FEF2F2;
+  --red: #DC2626;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --shadow: 0 4px 24px rgba(27,58,107,0.08);
+  --shadow-lg: 0 8px 40px rgba(27,58,107,0.14);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--gray-800);
+  background: var(--white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── NAV ─────────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(27,58,107,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding: 0 24px;
+}
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.logo-icon {
+  width: 32px; height: 32px;
+  background: var(--gold);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.logo-text {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.3px;
+}
+.nav-cta {
+  background: var(--gold);
+  color: var(--navy-dark);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+}
+.nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+/* ─── HERO ────────────────────────────────────────── */
+.hero {
+  background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, var(--navy-mid) 100%);
+  padding: 120px 24px 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(ellipse at 70% 30%, rgba(196,154,42,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 80%, rgba(42,78,140,0.4) 0%, transparent 50%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(196,154,42,0.3);
+  color: var(--gold-light);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 100px;
+  margin-bottom: 28px;
+}
+.hero h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(36px, 6vw, 60px);
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  margin-bottom: 24px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.hero h1 span { color: var(--gold-light); }
+.hero-sub {
+  font-size: clamp(16px, 2.5vw, 20px);
+  color: rgba(255,255,255,0.75);
+  max-width: 560px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+  font-weight: 400;
+}
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+.btn-primary {
+  background: var(--gold);
+  color: var(--navy-dark);
+  font-weight: 700;
+  font-size: 16px;
+  padding: 16px 32px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 20px rgba(196,154,42,0.3);
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(196,154,42,0.4); }
+.btn-secondary {
+  background: rgba(255,255,255,0.08);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 16px;
+  padding: 16px 32px;
+  border-radius: 10px;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: all 0.2s;
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.14); }
+
+/* Trust band */
+.trust-band {
+  background: rgba(255,255,255,0.05);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 20px 24px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,0.75);
+  font-size: 13px;
+  font-weight: 500;
+}
+.trust-item .check { color: #4ADE80; font-size: 15px; }
+
+/* ─── STATS ───────────────────────────────────────── */
+.stats {
+  background: var(--white);
+  padding: 56px 24px;
+  border-bottom: 1px solid var(--gray-200);
+}
+.stats-grid {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -1px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.stat-label {
+  font-size: 14px;
+  color: var(--gray-400);
+  font-weight: 500;
+}
+
+/* ─── SECTIONS COMMON ─────────────────────────────── */
+section { padding: 80px 24px; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.section-title {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -1px;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+.section-sub {
+  font-size: 17px;
+  color: var(--gray-600);
+  line-height: 1.6;
+  max-width: 560px;
+}
+
+/* ─── PROBLEMA ────────────────────────────────────── */
+.problema { background: var(--gray-50); }
+.problema-title {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -1px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.problema-sub {
+  text-align: center;
+  color: var(--gray-600);
+  font-size: 17px;
+  margin-bottom: 48px;
+}
+.problema-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 40px;
+}
+.problema-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  border: 1px solid var(--gray-200);
+  box-shadow: var(--shadow);
+}
+.problema-card.red { border-left: 4px solid var(--red); }
+.problema-card.gold { border-left: 4px solid var(--gold); }
+.problema-card.green { border-left: 4px solid var(--green); }
+.card-icon { font-size: 32px; margin-bottom: 16px; }
+.card-value {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+.card-value.red { color: var(--red); }
+.card-value.gold { color: var(--gold); }
+.card-value.green { color: var(--green); }
+.card-desc { font-size: 14px; color: var(--gray-600); line-height: 1.6; }
+.problema-highlight {
+  background: var(--navy);
+  border-radius: var(--radius-lg);
+  padding: 28px 36px;
+  text-align: center;
+}
+.problema-highlight p {
+  color: var(--white);
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 500;
+}
+.problema-highlight span { color: var(--gold-light); font-weight: 700; }
+
+/* ─── PROCESO ─────────────────────────────────────── */
+.proceso { background: var(--white); }
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 48px;
+}
+.paso {
+  text-align: center;
+  position: relative;
+}
+.paso-num {
+  width: 64px; height: 64px;
+  background: var(--navy);
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  position: relative;
+}
+.paso-num .badge {
+  position: absolute;
+  top: -8px; right: -8px;
+  width: 24px; height: 24px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--navy-dark);
+}
+.paso-num .icon { font-size: 28px; }
+.paso h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px;
+  letter-spacing: -0.3px;
+}
+.paso p { font-size: 15px; color: var(--gray-600); line-height: 1.6; }
+
+/* ─── NO SON PLANTILLAS ───────────────────────────── */
+.no-plantillas {
+  background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+  padding: 80px 24px;
+}
+.no-plantillas-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.no-plantillas h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -1px;
+  margin-bottom: 16px;
+}
+.no-plantillas h2 span { color: var(--gold-light); }
+.no-plantillas .desc {
+  color: rgba(255,255,255,0.7);
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 600px;
+  margin-bottom: 48px;
+}
+.no-plantillas-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.np-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+}
+.np-icon { font-size: 28px; margin-bottom: 14px; }
+.np-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+.np-desc { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.5; }
+
+/* ─── INCLUYE ─────────────────────────────────────── */
+.incluye { background: var(--gray-50); }
+.incluye-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 48px;
+}
+.inc-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  border: 1px solid var(--gray-200);
+  box-shadow: var(--shadow);
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.inc-icon {
+  width: 48px; height: 48px;
+  background: var(--gray-100);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.inc-content h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.inc-content p { font-size: 13px; color: var(--gray-600); line-height: 1.5; }
+
+/* ─── ACOSO ───────────────────────────────────────── */
+.acoso { background: var(--white); }
+.acoso-box {
+  background: var(--gray-50);
+  border-radius: var(--radius-lg);
+  padding: 48px;
+  border: 1px solid var(--gray-200);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  margin-top: 48px;
+}
+.acoso-left h3 {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.5px;
+  margin-bottom: 16px;
+}
+.acoso-left p { font-size: 16px; color: var(--gray-600); line-height: 1.6; }
+.acoso-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.acoso-feat {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 16px;
+  border: 1px solid var(--gray-200);
+}
+.acoso-feat .feat-icon { font-size: 20px; margin-bottom: 8px; }
+.acoso-feat h4 { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.acoso-feat p { font-size: 12px; color: var(--gray-600); }
+
+/* ─── PANEL MOCKUP ────────────────────────────────── */
+.panel-section {
+  background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy) 100%);
+  padding: 80px 24px;
+}
+.panel-inner { max-width: 1100px; margin: 0 auto; }
+.panel-inner .section-title { color: var(--white); }
+.panel-inner .section-sub { color: rgba(255,255,255,0.6); }
+.panel-mockup {
+  margin-top: 48px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.mockup-bar {
+  background: rgba(255,255,255,0.08);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.mockup-dot { width: 10px; height: 10px; border-radius: 50%; }
+.mockup-dot.r { background: #FF5F57; }
+.mockup-dot.y { background: #FFBD2E; }
+.mockup-dot.g { background: #28C840; }
+.mockup-url {
+  margin-left: 12px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 6px;
+  padding: 4px 16px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  font-family: monospace;
+}
+.mockup-content {
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 24px;
+  min-height: 320px;
+}
+.mockup-sidebar {
+  background: rgba(255,255,255,0.04);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.sidebar-item {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: default;
+}
+.sidebar-item.active {
+  background: rgba(196,154,42,0.15);
+  color: var(--gold-light);
+  font-weight: 600;
+}
+.mockup-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.mock-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+}
+.mock-card-title { font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.mock-card-val { font-size: 24px; font-weight: 800; color: var(--white); }
+.mock-progress {
+  height: 6px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 3px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.mock-progress-bar {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 3px;
+  width: 72%;
+}
+.mock-tasks { display: flex; flex-direction: column; gap: 8px; }
+.mock-task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+}
+.mock-task .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+.mock-task .dot.done { background: #4ADE80; }
+
+/* ─── VALIDEZ ─────────────────────────────────────── */
+.validez {
+  background: var(--navy);
+  padding: 80px 24px;
+}
+.validez-inner { max-width: 1100px; margin: 0 auto; text-align: center; }
+.validez h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -1px;
+  margin-bottom: 12px;
+}
+.validez-sub { color: rgba(255,255,255,0.6); font-size: 17px; margin-bottom: 48px; }
+.validez-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.val-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-lg);
+  padding: 28px 20px;
+  text-align: center;
+}
+.val-card h3 { font-size: 16px; font-weight: 800; color: var(--gold-light); margin-bottom: 8px; }
+.val-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+/* ─── COMPARATIVA ─────────────────────────────────── */
+.comparativa { background: var(--white); }
+.comp-table {
+  margin-top: 48px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--gray-200);
+  box-shadow: var(--shadow-lg);
+}
+.comp-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  background: var(--gray-50);
+  border-bottom: 1px solid var(--gray-200);
+}
+.comp-col {
+  padding: 20px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gray-400);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.comp-col.highlight {
+  background: var(--navy);
+  color: var(--white);
+  text-align: center;
+}
+.comp-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border-bottom: 1px solid var(--gray-100);
+}
+.comp-row:last-child { border-bottom: none; }
+.comp-cell {
+  padding: 16px 24px;
+  font-size: 14px;
+  color: var(--gray-600);
+  display: flex;
+  align-items: center;
+}
+.comp-cell.feature { font-weight: 600; color: var(--gray-800); }
+.comp-cell.yes {
+  color: var(--green);
+  font-weight: 700;
+  background: rgba(45,122,58,0.04);
+  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
+  text-align: center;
+}
+.comp-cell.no {
+  color: var(--gray-400);
+  justify-content: center;
+  text-align: center;
+}
+
+/* ─── TESTIMONIOS ─────────────────────────────────── */
+.testimonios { background: var(--gray-50); }
+.test-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 48px;
+}
+.test-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  border: 1px solid var(--gray-200);
+  box-shadow: var(--shadow);
+}
+.stars { color: var(--gold); font-size: 16px; margin-bottom: 16px; letter-spacing: 2px; }
+.test-text {
+  font-size: 15px;
+  color: var(--gray-700);
+  line-height: 1.7;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+.test-author strong { font-size: 14px; color: var(--navy); font-weight: 700; display: block; }
+.test-author span { font-size: 13px; color: var(--gray-400); }
+
+/* ─── SECTORES ────────────────────────────────────── */
+.sectores { background: var(--white); }
+.sect-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 48px;
+}
+.sect-card {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  text-align: center;
+  transition: all 0.2s;
+  cursor: default;
+}
+.sect-card:hover { background: var(--navy); border-color: var(--navy); transform: translateY(-2px); }
+.sect-card:hover .sect-name { color: var(--white); }
+.sect-icon { font-size: 32px; margin-bottom: 12px; }
+.sect-name { font-size: 14px; font-weight: 700; color: var(--navy); }
+
+/* ─── PRECIOS ─────────────────────────────────────── */
+.precios { background: var(--navy); padding: 80px 24px; }
+.precios-inner { max-width: 900px; margin: 0 auto; }
+.precios-title {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -1px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.precios-sub { text-align: center; color: rgba(255,255,255,0.6); font-size: 17px; margin-bottom: 48px; }
+.precios-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.precio-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+}
+.precio-card.popular {
+  background: var(--gold);
+  border-color: var(--gold);
+  position: relative;
+}
+.popular-badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--navy-dark);
+  color: var(--gold-light);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 16px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+.plan-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 12px;
+}
+.precio-card.popular .plan-label { color: rgba(27,58,107,0.6); }
+.plan-price {
+  font-size: 52px;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -2px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.precio-card.popular .plan-price { color: var(--navy-dark); }
+.plan-period {
+  font-size: 16px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.5);
+}
+.precio-card.popular .plan-period { color: rgba(27,58,107,0.6); }
+.plan-workers {
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 4px;
+}
+.precio-card.popular .plan-workers { color: rgba(27,58,107,0.6); }
+.plan-note {
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 28px;
+  font-style: italic;
+}
+.precio-card.popular .plan-note { color: rgba(27,58,107,0.5); }
+.plan-features { margin-bottom: 28px; display: flex; flex-direction: column; gap: 10px; }
+.plan-feat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+}
+.precio-card.popular .plan-feat { color: var(--navy-dark); }
+.plan-feat .ck { color: #4ADE80; font-size: 16px; font-weight: 700; }
+.precio-card.popular .plan-feat .ck { color: var(--navy); }
+.plan-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  transition: all 0.2s;
+  background: rgba(255,255,255,0.1);
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.plan-btn:hover { background: rgba(255,255,255,0.2); }
+.precio-card.popular .plan-btn {
+  background: var(--navy);
+  color: var(--white);
+  border-color: transparent;
+}
+.precio-card.popular .plan-btn:hover { background: var(--navy-dark); }
+.precios-footer {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.4);
+}
+
+/* ─── FAQ ─────────────────────────────────────────── */
+.faq { background: var(--white); }
+.faq-list { max-width: 720px; margin: 48px auto 0; }
+.faq-item {
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.faq-q {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 20px 24px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-family: inherit;
+}
+.faq-q .arrow { font-size: 18px; color: var(--gold); transition: transform 0.2s; flex-shrink: 0; }
+.faq-q.open .arrow { transform: rotate(180deg); }
+.faq-a {
+  padding: 0 24px;
+  font-size: 14px;
+  color: var(--gray-600);
+  line-height: 1.7;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s;
+}
+.faq-a.open { max-height: 300px; padding: 0 24px 20px; }
+
+/* ─── CTA FINAL ───────────────────────────────────── */
+.cta-final {
+  background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+  padding: 100px 24px;
+  text-align: center;
+}
+.cta-final h2 {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -1.5px;
+  margin-bottom: 16px;
+}
+.cta-final p {
+  font-size: 18px;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 40px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.cta-note { font-size: 13px; color: rgba(255,255,255,0.35); margin-top: 16px; }
+
+/* ─── FOOTER ──────────────────────────────────────── */
+footer {
+  background: #080F1E;
+  padding: 56px 24px 32px;
+  color: rgba(255,255,255,0.4);
+}
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+.footer-brand .logo-text { font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 12px; display: block; }
+.footer-brand p { font-size: 13px; line-height: 1.6; max-width: 260px; }
+.footer-col h4 {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 16px;
+}
+.footer-col a {
+  display: block;
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  text-decoration: none;
+  margin-bottom: 8px;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: rgba(255,255,255,0.8); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ─── RESPONSIVE ──────────────────────────────────── */
+@media (max-width: 768px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .problema-cards { grid-template-columns: 1fr; }
+  .pasos { grid-template-columns: 1fr; }
+  .no-plantillas-grid { grid-template-columns: repeat(2, 1fr); }
+  .incluye-grid { grid-template-columns: 1fr; }
+  .acoso-box { grid-template-columns: 1fr; padding: 32px 24px; }
+  .validez-cards { grid-template-columns: repeat(2, 1fr); }
+  .comp-row, .comp-header { grid-template-columns: 1fr 1fr 1fr; }
+  .comp-cell { padding: 12px 14px; font-size: 12px; }
+  .test-grid { grid-template-columns: 1fr; }
+  .sect-grid { grid-template-columns: repeat(3, 1fr); }
+  .precios-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .mockup-content { grid-template-columns: 1fr; }
+  .mockup-sidebar { display: none; }
+  .acoso-features { grid-template-columns: 1fr; }
+  nav .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">🛡️</div>
+      <span class="logo-text">PenalPyme</span>
+    </a>
+    <a href="#precios" class="nav-cta">Protege tu empresa</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🛡️ Cumplimiento Penal conforme al Art. 31 bis CP</div>
+  <h1>Tu empresa protegida de la<br><span>responsabilidad penal</span></h1>
+  <p class="hero-sub">Implanta tu Programa de Cumplimiento Penal en menos de 30 minutos. La plataforma te guía paso a paso. Sin abogados ni grandes inversiones.</p>
+  <div class="hero-buttons">
+    <a href="#precios" class="btn-primary">Protege tu empresa ahora →</a>
+    <a href="#proceso" class="btn-secondary">Cómo funciona</a>
+  </div>
+  <div class="trust-band">
+    <div class="trust-item"><span class="check">✓</span> +500 empresas protegidas</div>
+    <div class="trust-item"><span class="check">✓</span> Cumplimiento Penal — Art. 31 bis CP</div>
+    <div class="trust-item"><span class="check">✓</span> Certificación TSA/eIDAS incluida</div>
+    <div class="trust-item"><span class="check">✓</span> Canal de denuncias integrado</div>
+    <div class="trust-item"><span class="check">✓</span> Renovación automática anual</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num">+500</div>
+      <div class="stat-label">Empresas protegidas</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">9</div>
+      <div class="stat-label">Sectores cubiertos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">+6.500</div>
+      <div class="stat-label">Documentos generados</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">30 min</div>
+      <div class="stat-label">Tiempo de implantación</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEMA -->
+<section class="problema">
+  <div class="section-inner">
+    <h2 class="problema-title">El administrador responde penalmente<br>por los actos de su empresa</h2>
+    <p class="problema-sub">El Art. 31 bis CP puede eximir de responsabilidad penal — pero solo si tienes implantado un Programa de Compliance Penal eficaz. La mayoría de las pymes españolas no lo tienen.</p>
+    <div class="problema-cards">
+      <div class="problema-card red">
+        <div class="card-icon">⚠️</div>
+        <div class="card-value red">Art. 31 bis CP</div>
+        <p class="card-desc">La empresa y su administrador pueden ser penalmente responsables de los delitos cometidos por empleados y directivos en su nombre.</p>
+      </div>
+      <div class="problema-card gold">
+        <div class="card-icon">⚖️</div>
+        <div class="card-value gold">3.000€–10.000€</div>
+        <p class="card-desc">Lo que cobran los despachos especializados por elaborar un Programa de Compliance Penal. Fuera del alcance de la mayoría de las pymes.</p>
+      </div>
+      <div class="problema-card green">
+        <div class="card-icon">🛡️</div>
+        <div class="card-value green">Exención posible</div>
+        <p class="card-desc">Con un Programa de Compliance Penal eficaz implantado, puede contribuir a eximir de responsabilidad penal conforme al Art. 31 bis CP.</p>
+      </div>
+    </div>
+    <div class="problema-highlight">
+      <p><span>PenalPyme democratiza el compliance penal</span> para las pymes españolas. Los mismos estándares jurídicos que aplican las grandes empresas, adaptados a la pyme. Desde 50€ al año.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="proceso" id="proceso">
+  <div class="section-inner">
+    <div class="section-label">Proceso</div>
+    <h2 class="section-title">Tres pasos. Menos de 30 minutos.</h2>
+    <p class="section-sub">Sin formación jurídica previa. Sin abogados. La plataforma te guía paso a paso con explicaciones claras en cada fase.</p>
+    <div class="pasos">
+      <div class="paso">
+        <div class="paso-num">
+          <span class="icon">📋</span>
+          <span class="badge">01</span>
+        </div>
+        <h3>Responde el cuestionario guiado</h3>
+        <p>Preguntas adaptadas a tu empresa, sector y estructura interna. Con explicaciones claras en cada paso. Diseñado para empresarios, no para abogados.</p>
+      </div>
+      <div class="paso">
+        <div class="paso-num">
+          <span class="icon">🛡️</span>
+          <span class="badge">02</span>
+        </div>
+        <h3>Tu programa generado al instante</h3>
+        <p>Sistema completo de cumplimiento penal adaptado a tu empresa — mapa de riesgos, políticas, protocolo de acoso, canal de denuncias y evidencias. Sellado con TSA/eIDAS.</p>
+      </div>
+      <div class="paso">
+        <div class="paso-num">
+          <span class="icon">✅</span>
+          <span class="badge">03</span>
+        </div>
+        <h3>Implanta y renueva cada año</h3>
+        <p>Distribuye los documentos a tus empleados, recoge las firmas y renueva automáticamente cada año con la normativa vigente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NO SON PLANTILLAS -->
+<section class="no-plantillas">
+  <div class="no-plantillas-inner">
+    <div class="section-label" style="color:var(--gold-light)">Sistema real</div>
+    <h2>No son <span>plantillas genéricas.</span></h2>
+    <p class="desc">Cada programa se adapta automáticamente a la actividad de tu empresa, genera evidencias y permite gestionar el cumplimiento desde un panel operativo. No es un PDF descargado de internet. Es un sistema real de implantación y seguimiento.</p>
+    <div class="no-plantillas-grid">
+      <div class="np-card">
+        <div class="np-icon">🎯</div>
+        <div class="np-title">Adaptación automática al sector</div>
+        <p class="np-desc">El programa se personaliza según tu actividad, riesgos específicos y comunidad autónoma.</p>
+      </div>
+      <div class="np-card">
+        <div class="np-icon">🔐</div>
+        <div class="np-title">Evidencias y trazabilidad</div>
+        <p class="np-desc">Cada acción queda registrada con sello de tiempo certificado TSA/eIDAS reconocido en toda la UE.</p>
+      </div>
+      <div class="np-card">
+        <div class="np-icon">🔄</div>
+        <div class="np-title">Seguimiento y renovación anual</div>
+        <p class="np-desc">El programa se actualiza cada año con la normativa vigente. Sin esfuerzo adicional.</p>
+      </div>
+      <div class="np-card">
+        <div class="np-icon">📊</div>
+        <div class="np-title">Panel operativo completo</div>
+        <p class="np-desc">Gestiona empleados, firmas, formación, canal de denuncias y renovaciones desde un único panel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INCLUYE -->
+<section class="incluye">
+  <div class="section-inner">
+    <div class="section-label">Incluido en tu plan</div>
+    <h2 class="section-title">Todo lo que necesita tu programa<br>de cumplimiento penal</h2>
+    <div class="incluye-grid">
+      <div class="inc-card">
+        <div class="inc-icon">📄</div>
+        <div class="inc-content">
+          <h3>Sistema completo de documentación</h3>
+          <p>Manual de compliance, mapa de riesgos, políticas específicas, protocolo de acoso, canal de denuncias y más. Todo con los datos de tu empresa.</p>
+        </div>
+      </div>
+      <div class="inc-card">
+        <div class="inc-icon">🔐</div>
+        <div class="inc-content">
+          <h3>Sello TSA/eIDAS incluido</h3>
+          <p>Certificación criptográfica reconocida en toda la UE. La misma tecnología que usan los notarios. Validez jurídica real ante cualquier tribunal.</p>
+        </div>
+      </div>
+      <div class="inc-card">
+        <div class="inc-icon">📢</div>
+        <div class="inc-content">
+          <h3>Canal interno confidencial integrado</h3>
+          <p>Canal de denuncias conforme a la Ley 2/2023. Integrado en la plataforma. Sin software adicional.</p>
+        </div>
+      </div>
+      <div class="inc-card">
+        <div class="inc-icon">🎓</div>
+        <div class="inc-content">
+          <h3>Formación del Compliance Officer incluida</h3>
+          <p>Curso online de 8 horas incluido gratis. Certificado con sello TSA al finalizar. Sin coste adicional.</p>
+        </div>
+      </div>
+      <div class="inc-card">
+        <div class="inc-icon">👥</div>
+        <div class="inc-content">
+          <h3>Gestión de empleados y firmas</h3>
+          <p>Controla el estado de firma de cada empleado. Digital por correo electrónico o declaración en papel con respaldo del CO.</p>
+        </div>
+      </div>
+      <div class="inc-card">
+        <div class="inc-icon">🔄</div>
+        <div class="inc-content">
+          <h3>Renovación anual automática</h3>
+          <p>Cada año se genera un nuevo programa actualizado con la normativa vigente y un nuevo sello TSA de renovación.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROTOCOLO ACOSO -->
+<section class="acoso">
+  <div class="section-inner">
+    <div class="section-label">Incluido en todos los planes</div>
+    <h2 class="section-title">Incluye protocolo de acoso<br>laboral y sexual</h2>
+    <div class="acoso-box">
+      <div class="acoso-left">
+        <h3>Personalizado con los datos de tu empresa</h3>
+        <p>Adaptado a la normativa vigente (LO 3/2007, LO 10/2022, Ley 4/2023). Con recogida de firmas de empleados, evidencias con sello TSA y renovación automática cada año.</p>
+      </div>
+      <div class="acoso-features">
+        <div class="acoso-feat">
+          <div class="feat-icon">📋</div>
+          <h4>Protocolo personalizado</h4>
+          <p>Adaptado a tu sector y actividad</p>
+        </div>
+        <div class="acoso-feat">
+          <div class="feat-icon">✍️</div>
+          <h4>Recogida de firmas</h4>
+          <p>Digital o en papel por cada empleado</p>
+        </div>
+        <div class="acoso-feat">
+          <div class="feat-icon">🔐</div>
+          <h4>Evidencias y trazabilidad</h4>
+          <p>Selladas con TSA/eIDAS</p>
+        </div>
+        <div class="acoso-feat">
+          <div class="feat-icon">🔄</div>
+          <h4>Renovación automática</h4>
+          <p>Actualizado cada año</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PANEL MOCKUP -->
+<section class="panel-section">
+  <div class="panel-inner">
+    <div class="section-label" style="color:var(--gold-light)">Plataforma real</div>
+    <h2 class="section-title" style="color:var(--white)">Así funciona tu panel</h2>
+    <p class="section-sub">Todo el cumplimiento penal de tu empresa en un único panel de control.</p>
+    <div class="panel-mockup">
+      <div class="mockup-bar">
+        <div class="mockup-dot r"></div>
+        <div class="mockup-dot y"></div>
+        <div class="mockup-dot g"></div>
+        <div class="mockup-url">app.penalpyme.com/dashboard</div>
+      </div>
+      <div class="mockup-content">
+        <div class="mockup-sidebar">
+          <div class="sidebar-item active">📊 Dashboard</div>
+          <div class="sidebar-item">📄 Mi programa</div>
+          <div class="sidebar-item">👥 Empleados</div>
+          <div class="sidebar-item">🎓 Formación</div>
+          <div class="sidebar-item">📢 Canal denuncias</div>
+          <div class="sidebar-item">✅ Plan de acción</div>
+          <div class="sidebar-item">🔄 Renovación</div>
+        </div>
+        <div class="mockup-main">
+          <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:12px;">
+            <div class="mock-card">
+              <div class="mock-card-title">Implantación</div>
+              <div class="mock-card-val">72%</div>
+              <div class="mock-progress"><div class="mock-progress-bar"></div></div>
+            </div>
+            <div class="mock-card">
+              <div class="mock-card-title">Empleados firmados</div>
+              <div class="mock-card-val">8/12</div>
+            </div>
+            <div class="mock-card">
+              <div class="mock-card-title">Próxima renovación</div>
+              <div class="mock-card-val" style="font-size:16px; margin-top:4px;">Mar 2027</div>
+            </div>
+          </div>
+          <div class="mock-card">
+            <div class="mock-card-title">Tareas pendientes</div>
+            <div class="mock-tasks">
+              <div class="mock-task"><span class="dot done"></span> Programa generado y sellado</div>
+              <div class="mock-task"><span class="dot done"></span> Formación CO completada</div>
+              <div class="mock-task"><span class="dot"></span> Distribuir documentos a empleados (4 pendientes)</div>
+              <div class="mock-task"><span class="dot"></span> Revisar convenio colectivo CAM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALIDEZ -->
+<section class="validez">
+  <div class="validez-inner">
+    <div class="section-label" style="color:var(--gold-light); text-align:center">Validez jurídica</div>
+    <h2>Diseñado conforme a los estándares<br>jurídicos vigentes</h2>
+    <p class="validez-sub">Los mismos estándares que aplican las grandes empresas, adaptados a la pyme.</p>
+    <div class="validez-cards">
+      <div class="val-card">
+        <h3>Art. 31 bis CP</h3>
+        <p>Código Penal Español — LO 1/2015</p>
+      </div>
+      <div class="val-card">
+        <h3>Circular 1/2016</h3>
+        <p>Fiscalía General del Estado</p>
+      </div>
+      <div class="val-card">
+        <h3>STS 221/2016</h3>
+        <p>Tribunal Supremo y jurisprudencia posterior</p>
+      </div>
+      <div class="val-card">
+        <h3>TSA/eIDAS</h3>
+        <p>Certificación criptográfica reconocida en la UE</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARATIVA -->
+<section class="comparativa">
+  <div class="section-inner">
+    <div class="section-label">Comparativa</div>
+    <h2 class="section-title">PenalPyme vs Despacho especializado</h2>
+    <p class="section-sub">La misma protección jurídica. Sin el coste desproporcionado.</p>
+    <div class="comp-table">
+      <div class="comp-header">
+        <div class="comp-col">Aspecto</div>
+        <div class="comp-col highlight">PenalPyme</div>
+        <div class="comp-col">Despacho especializado</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-cell feature">Coste anual</div>
+        <div class="comp-cell yes">✓ 50€/año o 99€/año</div>
+        <div class="comp-cell no">✗ 3.000€ – 10.000€</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-cell feature">Tiempo de implantación</div>
+        <div class="comp-cell yes">✓ Menos de 30 minutos</div>
+        <div class="comp-cell no">✗ Semanas o meses</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-cell feature">Actualización normativa</div>
+        <div class="comp-cell yes">✓ Automática incluida</div>
+        <div class="comp-cell no">✗ Facturación extra</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-cell feature">Sello TSA/eIDAS</div>
+        <div class="comp-cell yes">✓ Incluido siempre</div>
+        <div class="comp-cell no">✗ No siempre</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-cell feature">Canal de denuncias</div>
+        <div class="comp-cell yes">✓ Integrado en la plataforma</div>
+        <div class="comp-cell no">✗ Servicio aparte</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-cell feature">Adaptación sectorial</div>
+        <div class="comp-cell yes">✓ Automática por cuestionario</div>
+        <div class="comp-cell no">✗ Manual y costosa</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testimonios">
+  <div class="section-inner">
+    <div class="section-label">Testimonios</div>
+    <h2 class="section-title">Lo que dicen las pymes<br>que ya están protegidas</h2>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"En menos de una hora teníamos el programa listo y enviado a todos los empleados. Nunca pensé que algo así pudiera ser tan sencillo."</p>
+        <div class="test-author">
+          <strong>Directora de RRHH</strong>
+          <span>Empresa de construcción, Madrid</span>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"Llevaba años sabiendo que necesitaba esto pero me parecía inalcanzable económicamente. PenalPyme lo resolvió por 50€ al año."</p>
+        <div class="test-author">
+          <strong>Administrador de restaurante</strong>
+          <span>Hostelería, Madrid</span>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"Lo recomiendo a todos mis clientes empresariales. Es la solución que faltaba para las pymes en materia de cumplimiento penal."</p>
+        <div class="test-author">
+          <strong>Asesor fiscal</strong>
+          <span>Asesoría, Barcelona</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTORES -->
+<section class="sectores">
+  <div class="section-inner">
+    <div class="section-label">Sectores</div>
+    <h2 class="section-title">Adaptado a tu sector</h2>
+    <p class="section-sub">El programa de cumplimiento penal se personaliza automáticamente según la actividad de tu empresa.</p>
+    <div class="sect-grid">
+      <div class="sect-card"><div class="sect-icon">🍽️</div><div class="sect-name">Hostelería y Restauración</div></div>
+      <div class="sect-card"><div class="sect-icon">🛒</div><div class="sect-name">Comercio y Retail</div></div>
+      <div class="sect-card"><div class="sect-icon">🏗️</div><div class="sect-name">Construcción y Obras</div></div>
+      <div class="sect-card"><div class="sect-icon">⚖️</div><div class="sect-name">Asesorías y Gestorías</div></div>
+      <div class="sect-card"><div class="sect-icon">💼</div><div class="sect-name">Consultoría y Servicios</div></div>
+      <div class="sect-card"><div class="sect-icon">🚛</div><div class="sect-name">Transporte y Logística</div></div>
+      <div class="sect-card"><div class="sect-icon">🏭</div><div class="sect-name">Industria y Manufactura</div></div>
+      <div class="sect-card"><div class="sect-icon">🏥</div><div class="sect-name">Salud y Estética</div></div>
+      <div class="sect-card"><div class="sect-icon">🏢</div><div class="sect-name">Inmobiliaria</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section class="precios" id="precios">
+  <div class="precios-inner">
+    <div class="section-label" style="color:var(--gold-light); text-align:center">Precios</div>
+    <h2 class="precios-title">Precios claros. Sin sorpresas.</h2>
+    <p class="precios-sub">Todo incluido desde el primer día. Sin permanencia. Sin letra pequeña.</p>
+    <div class="precios-grid">
+      <div class="precio-card">
+        <div class="plan-label">Plan Básico</div>
+        <div class="plan-price">50€<span class="plan-period">/año</span></div>
+        <div class="plan-workers">Hasta 10 trabajadores</div>
+        <div class="plan-note">&nbsp;</div>
+        <div class="plan-features">
+          <div class="plan-feat"><span class="ck">✓</span> Sistema completo de compliance penal</div>
+          <div class="plan-feat"><span class="ck">✓</span> Sello TSA/eIDAS incluido</div>
+          <div class="plan-feat"><span class="ck">✓</span> Canal de denuncias integrado</div>
+          <div class="plan-feat"><span class="ck">✓</span> Formación del Compliance Officer</div>
+          <div class="plan-feat"><span class="ck">✓</span> Gestión de empleados y firmas</div>
+          <div class="plan-feat"><span class="ck">✓</span> Renovación automática anual</div>
+          <div class="plan-feat"><span class="ck">✓</span> Soporte por email incluido</div>
+        </div>
+        <a href="#" class="plan-btn">Empezar ahora</a>
+      </div>
+      <div class="precio-card popular">
+        <div class="popular-badge">Más popular</div>
+        <div class="plan-label">Plan Pyme</div>
+        <div class="plan-price">99€<span class="plan-period">/año</span></div>
+        <div class="plan-workers">De 11 a 49 trabajadores</div>
+        <div class="plan-note">Menos de 100€/año · menos de 9€/mes</div>
+        <div class="plan-features">
+          <div class="plan-feat"><span class="ck">✓</span> Todo lo del Plan Básico</div>
+          <div class="plan-feat"><span class="ck">✓</span> Sistema completo de compliance penal</div>
+          <div class="plan-feat"><span class="ck">✓</span> Sello TSA/eIDAS incluido</div>
+          <div class="plan-feat"><span class="ck">✓</span> Canal de denuncias integrado</div>
+          <div class="plan-feat"><span class="ck">✓</span> Formación del Compliance Officer</div>
+          <div class="plan-feat"><span class="ck">✓</span> Gestión de empleados y firmas</div>
+          <div class="plan-feat"><span class="ck">✓</span> Renovación automática anual</div>
+        </div>
+        <a href="#" class="plan-btn">Empezar ahora</a>
+      </div>
+    </div>
+    <p class="precios-footer">Sin permanencia · Sin letra pequeña · Cancelación en cualquier momento</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="section-inner">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title" style="text-align:center">Preguntas frecuentes</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Es obligatorio para mi empresa tener un Programa de Compliance Penal?
+          <span class="arrow">▾</span>
+        </button>
+        <div class="faq-a">No es obligatorio, pero sí puede ser determinante si quieres protegerte. Sin él, el administrador puede ser penalmente responsable de los delitos cometidos por sus empleados. El Art. 31 bis CP lo establece claramente.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Tiene validez jurídica real o es solo un documento de papel?
+          <span class="arrow">▾</span>
+        </button>
+        <div class="faq-a">Total validez. Todos los documentos están sellados con TSA/eIDAS, la misma certificación criptográfica que usan las grandes corporaciones. Alineado con la Circular 1/2016 de la Fiscalía General del Estado y la jurisprudencia del Tribunal Supremo.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Es difícil de hacer si no soy abogado?
+          <span class="arrow">▾</span>
+        </button>
+        <div class="faq-a">No. Hemos diseñado el proceso para que cualquier administrador o empleado de confianza pueda completarlo en menos de 30 minutos. La plataforma guía a tu empresa paso a paso con explicaciones claras en cada fase. Sin conocimientos jurídicos previos.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Qué pasa si no renuevo cada año?
+          <span class="arrow">▾</span>
+        </button>
+        <div class="faq-a">PenalPyme te avisa automáticamente 30 y 15 días antes del vencimiento. Si no renuevas, el programa caduca y el administrador pierde la cobertura del Art. 31 bis CP. La renovación es automática si mantienes el pago activo.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Funciona para cualquier sector?
+          <span class="arrow">▾</span>
+        </button>
+        <div class="faq-a">Sí. Las preguntas del cuestionario y el programa generado se adaptan automáticamente al sector de tu empresa. Cubrimos 9 sectores: hostelería, comercio, construcción, asesorías, consultoría, transporte, industria, salud y estética, e inmobiliaria.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Cuánto tiempo necesito dedicarle al año?
+          <span class="arrow">▾</span>
+        </button>
+        <div class="faq-a">La primera vez, menos de 30 minutos para el cuestionario y generación del programa. La renovación anual es automática. Solo necesitas distribuir los documentos a tus empleados y registrar su firma — la plataforma te guía en cada paso.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <h2>Tu empresa protegida<br>en 30 minutos</h2>
+  <p>Únete a más de 500 pymes españolas que ya tienen su Programa de Cumplimiento Penal activo.</p>
+  <a href="#precios" class="btn-primary" style="font-size:18px; padding:18px 40px;">Empezar ahora →</a>
+  <p class="cta-note">Sin permanencia · Sin letra pequeña · Cancelación en cualquier momento</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo-text">🛡️ PenalPyme</span>
+        <p>Plataforma de cumplimiento penal para pymes españolas. Conforme al Art. 31 bis del Código Penal.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Producto</h4>
+        <a href="#proceso">Cómo funciona</a>
+        <a href="#precios">Precios</a>
+        <a href="#sectores">Sectores</a>
+        <a href="#precios">Empezar ahora</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Aviso legal</a>
+        <a href="#">Política de privacidad</a>
+        <a href="#">RGPD y cookies</a>
+        <a href="#">Canal de denuncias</a>
+      </div>
+      <div class="footer-col">
+        <h4>Soporte</h4>
+        <a href="mailto:soporte@penalpyme.com">soporte@penalpyme.com</a>
+        <a href="#">Acceder a mi cuenta</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 PenalPyme. Todos los derechos reservados.</span>
+      <span>Cumplimiento Penal para pymes españolas · Art. 31 bis CP</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleFaq(btn) {
+  const answer = btn.nextElementSibling;
+  const isOpen = answer.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-q').forEach(q => q.classList.remove('open'));
+  if (!isOpen) {
+    answer.classList.add('open');
+    btn.classList.add('open');
+  }
+}
+</script>
+
+</body>
+</html>
